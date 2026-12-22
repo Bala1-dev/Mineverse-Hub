@@ -15,6 +15,10 @@ validation is collected.
 - Add an external validation checklist for unrelated Unreal Engine 5.6 C++
   consumer projects.
 - Add public issue forms for sanitized validation and bug reports.
+- Add engine-free policy checks that enforce the open-core boundary and the
+  frozen v0.1 public API surface.
+- Run those checks as the `Open Core Policy` workflow on every push and pull
+  request to `main`.
 
 No public interfaces, reflected types, schemas, module dependencies, release
 artifacts, or `v0.1.0` tag contents are changed by these stabilization notes.

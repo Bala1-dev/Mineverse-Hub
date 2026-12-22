@@ -1,0 +1,39 @@
+# Copyright 2026 Emmanuel Bala
+# SPDX-License-Identifier: Apache-2.0
+
+# Engine-free enforcement of the open-core boundary and the frozen v0.1 public
+# API. These checks require no Unreal Engine installation. Real UE 5.6 Win64
+# compilation remains an external validation step; see
+# Docs/ExternalValidation.md.
+
+name: Open Core Policy
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-core-policy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  policy:
+    name: Boundary and API freeze checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Run open-core policy checks
+        run: python3 Tools/check_open_core_policy.py
